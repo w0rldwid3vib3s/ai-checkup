@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.web3forms.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Free AI Checkup for Small Businesses | WorldWideVibes</title>
+<meta name="description" content="Answer 8 quick questions and see where AI could give your small business time back. Free, private, nothing leaves your browser. Built by WorldWideVibes with Grok Bot.">
+<meta name="theme-color" content="#0b0f17">
+<link rel="icon" href="wwv-logo.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#0b0f17; --bg2:#0f1522; --card:#131a29; --card2:#18213400; --line:#243049;
+  --text:#eef2f8; --muted:#9aa7bd; --dim:#6f7d95;
+  --green:#22C55E; --red:#F0313F; --blue:#2F7BEA;
+  --grad:linear-gradient(90deg,var(--green),var(--blue));
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(1200px 600px at 85% -10%,#16304f55,transparent 60%),
+             radial-gradient(900px 500px at -10% 110%,#0f3d2455,transparent 60%),var(--bg);
+  color:var(--text); line-height:1.5; min-height:100vh; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:20px 18px 40px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.2px}
+.brand img{width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #ffffff22}
+.pill{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.pill .long{display:none}@media (min-width:560px){.pill .long{display:inline}}
+.pill b{color:var(--green);font-weight:600}
+.screen{display:none;animation:fade .35s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.08;margin:6px 0 14px;letter-spacing:-.02em}
+h2{font-size:clamp(22px,5vw,28px);line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 4px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:17px;margin:0 0 22px}
+.hero{display:grid;gap:22px;align-items:center;padding:12px 0 8px}
+.mascot{width:132px;height:auto;justify-self:center;filter:drop-shadow(0 18px 30px #0008)}
+.mascot .body{animation:bob 3.2s ease-in-out infinite;transform-origin:center}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.mascot .eye{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (min-width:640px){.hero{grid-template-columns:1fr auto}.mascot{width:170px}}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.facts li{font-size:14px;color:var(--text);background:#ffffff08;border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px;
+  padding:15px 22px;border-radius:14px;color:#06110a;background:var(--grad);
+  box-shadow:0 10px 30px #2f7bea33;transition:transform .12s ease,box-shadow .12s ease;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-1px);box-shadow:0 14px 34px #2f7bea4d}
+.btn:focus-visible,.opt:focus-visible,.ghost:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.full{width:100%}
+.ghost{appearance:none;background:transparent;border:1px solid var(--line);color:var(--text);font:inherit;font-weight:600;padding:12px 16px;border-radius:12px;cursor:pointer}
+.ghost:hover{border-color:#3a4a6b}
+.ghost[disabled]{opacity:.35;cursor:default}
+.what{margin-top:34px;display:grid;gap:12px}
+@media (min-width:640px){.what{grid-template-columns:repeat(3,1fr)}}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.mini .n{font-size:13px;font-weight:700;color:var(--green);letter-spacing:.08em}
+.mini p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+/* question */
+.progress{height:8px;background:#ffffff10;border-radius:999px;overflow:hidden;margin:4px 0 10px}
+.progress span{display:block;height:100%;width:0;background:var(--grad);border-radius:999px;transition:width .35s ease}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:18px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 18px}
+.qhelp{color:var(--muted);margin:0 0 18px;font-size:15px}
+.opts{display:grid;gap:10px}
+.opt{appearance:none;text-align:left;width:100%;font:inherit;color:var(--text);cursor:pointer;
+  background:#ffffff06;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;transition:border-color .12s,background .12s}
+.opt:hover{border-color:#3d5079;background:#ffffff0b}
+.opt .dot{flex:0 0 20px;height:20px;border-radius:50%;border:2px solid #4a5a7c;display:grid;place-items:center}
+.opt[aria-checked="true"]{border-color:var(--green);background:#22c55e14}
+.opt[aria-checked="true"] .dot{border-color:var(--green)}
+.opt[aria-checked="true"] .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--green)}
+.opt small{display:block;color:var(--muted);font-size:13px}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+/* results */
+.scorebox{display:grid;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 18px}
+@media (min-width:640px){.scorebox{grid-template-columns:auto 1fr}}
+.ring{width:150px;height:150px;justify-self:center;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .num b{font-size:42px;line-height:1}
+.ring .num small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.tier{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#22c55e1f;color:var(--green);margin-bottom:8px}
+.hours{font-size:clamp(26px,6vw,34px);font-weight:800;letter-spacing:-.01em;margin:2px 0}
+.est{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ffd27a;border:1px solid #ffd27a55;border-radius:6px;padding:2px 6px;vertical-align:middle;margin-left:6px}
+.muted{color:var(--muted)}
+.section{margin-top:30px}
+.bars{display:grid;gap:10px;margin-top:12px}
+.bar{display:grid;grid-template-columns:118px 1fr auto;gap:10px;align-items:center;font-size:14px}
+.bar .track{height:10px;background:#ffffff0d;border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;background:var(--grad);border-radius:999px;width:0;transition:width .8s ease}
+.bar .val{color:var(--muted);font-variant-numeric:tabular-nums;min-width:72px;text-align:right}
+.autos{display:grid;gap:14px;margin-top:12px}
+.auto{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.auto .head{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.auto .ic{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:#ffffff0c;border:1px solid var(--line)}
+.auto .rank{font-size:12px;color:var(--green);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.auto p.does{margin:2px 0 0;color:var(--muted);font-size:15px}
+.ba{display:grid;gap:10px}
+@media (min-width:640px){.ba{grid-template-columns:1fr 1fr}}
+.ba > div{border-radius:14px;padding:12px 14px;font-size:14px;border:1px solid var(--line)}
+.ba .before{background:#f0313f0d;border-color:#f0313f33}
+.ba .after{background:#22c55e0d;border-color:#22c55e33}
+.ba .lbl{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;display:block}
+.ba .before .lbl{color:#ff7a84}.ba .after .lbl{color:var(--green)}
+.ba pre{margin:0;white-space:pre-wrap;font:inherit;font-size:13.5px;color:#d9e1ee}
+.save{font-size:13px;color:var(--muted);margin-top:10px}
+details{background:#ffffff05;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:14px}
+summary{cursor:pointer;font-weight:600}
+details p,details li{color:var(--muted);font-size:14.5px}
+details table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+details td,details th{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);color:var(--muted)}
+details th{color:var(--text);font-weight:600}
+.cta{margin-top:30px;border-radius:24px;padding:24px 20px;background:linear-gradient(135deg,#123a2466,#14305a66),var(--card);border:1px solid #2f7bea44;text-align:center}
+.cta p{color:var(--muted);margin:6px auto 18px;max-width:520px}
+.cta .row{display:flex;flex-direction:column;gap:10px;align-items:center}
+@media (min-width:520px){.cta .row{flex-direction:row;justify-content:center}}
+.note{font-size:13px;color:#ffd27a;margin-top:10px;min-height:1em}
+.privacy{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--muted);margin-top:22px}
+.privacy svg{flex:0 0 18px;margin-top:2px}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:var(--dim);font-size:13.5px}
+footer .by{display:flex;align-items:center;gap:8px;color:var(--muted)}
+footer .by svg{width:22px;height:22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* contact form */
+.cform{text-align:left;margin:22px auto 0;max-width:520px;background:#0b0f17cc;border:1px solid var(--line);border-radius:18px;padding:20px 16px}
+.cform h3{font-size:19px}
+.small{font-size:14px;margin:4px 0 14px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:#ffffff08;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px}
+.field textarea{font-size:14.5px;line-height:1.45;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #2f7bea33}
+.field select option{background:#131a29}
+.field .err,.consent.bad span{color:#ff8a93}
+[aria-invalid="true"]{border-color:#f0313f!important}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--muted);margin:6px 0 16px;cursor:pointer}
+.consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--green);flex:0 0 18px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fnote{font-size:14px;margin-top:12px;min-height:1em}
+.fnote.ok{color:var(--green)}.fnote.warn{color:#ffd27a}.fnote.bad{color:#ff8a93}
+@media print{body{background:#fff;color:#000}.btn,.ghost,header.top .pill,.cta .row{display:none}}
+</style>
+</head>
+<body>
+<!-- Grok Bot mascot: perfectly round glossy white ball, two solid black vertical pill eyes, no mouth, no limbs. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gloss" cx="38%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#f3f5f9"/>
+      <stop offset=".85" stop-color="#d5dbe5"/>
+      <stop offset="1" stop-color="#b9c1cf"/>
+    </radialGradient>
+    <symbol id="grokbot" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="92" fill="url(#gloss)"/>
+      <ellipse cx="72" cy="52" rx="30" ry="16" fill="#fff" opacity=".9" transform="rotate(-28 72 52)"/>
+      <rect class="eye" x="72" y="74" width="16" height="44" rx="8" fill="#0a0a0a"/>
+      <rect class="eye" x="112" y="74" width="16" height="44" rx="8" fill="#0a0a0a"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#" id="homeLink" aria-label="WorldWideVibes AI Checkup, start over">
+      <img src="wwv-logo.svg" alt="" width="36" height="36">
+      <span>WorldWideVibes</span>
+    </a>
+    <span class="pill"><b>●</b> Private<span class="long">: answers stay in your browser</span></span>
+  </header>
+
+  <!-- INTRO -->
+  <main>
+  <section class="screen active" id="intro" aria-labelledby="introTitle">
+    <div class="hero">
+      <div>
+        <h1 id="introTitle">Free <span class="grad">AI Checkup</span> for your small business</h1>
+        <p class="lead">Answer 8 quick questions. See roughly how many hours a week AI could give you back, and the 3 automations that would help you most.</p>
+        <ul class="facts">
+          <li>⏱ About 2 minutes</li>
+          <li>🔒 No sign-up, no email</li>
+          <li>🧮 Honest ranges, not promises</li>
+        </ul>
+        <button class="btn" id="startBtn">Start my checkup →</button>
+      </div>
+      <svg class="mascot" viewBox="0 0 200 230" role="img" aria-label="Grok Bot mascot">
+        <ellipse cx="100" cy="218" rx="58" ry="8" fill="#000" opacity=".35"/>
+        <g class="body"><use href="#grokbot" width="200" height="200"/></g>
+      </svg>
+    </div>
+    <div class="what">
+      <div class="mini"><div class="n">01</div><h3>Answer</h3><p>Tell us where your week goes: inbox, posts, bookings, invoices.</p></div>
+      <div class="mini"><div class="n">02</div><h3>See</h3><p>Get a time-back score and an estimated hours-saved range.</p></div>
+      <div class="mini"><div class="n">03</div><h3>Pick</h3><p>See your top 3 automations, with a sample before and after for each.</p></div>
+    </div>
+  </section>
+
+  <!-- QUESTION -->
+  <section class="screen" id="quiz" aria-live="polite">
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+    <div class="qmeta"><span id="qcount">Question 1 of 8</span><span id="qarea"></span></div>
+    <div class="qcard">
+      <h2 id="qtitle"></h2>
+      <p class="qhelp" id="qhelp"></p>
+      <div class="opts" id="opts" role="radiogroup" aria-labelledby="qtitle"></div>
+    </div>
+    <div class="qnav">
+      <button class="ghost" id="backBtn">← Back</button>
+      <button class="btn" id="nextBtn" disabled style="opacity:.5">Next →</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="screen" id="results" aria-labelledby="resTitle">
+    <h2 id="resTitle" class="sr">Your AI Checkup results</h2>
+    <div class="scorebox">
+      <div class="ring" aria-hidden="true">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#2F7BEA"/></linearGradient></defs>
+          <circle cx="75" cy="75" r="64" fill="none" stroke="#ffffff12" stroke-width="12"/>
+          <circle id="ringArc" cx="75" cy="75" r="64" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="402.1" stroke-dashoffset="402.1" style="transition:stroke-dashoffset 1s ease"/>
+        </svg>
+        <div class="num"><div><b id="scoreNum">0</b><small>time-back score</small></div></div>
+      </div>
+      <div>
+        <span class="tier" id="tier"></span>
+        <div class="muted" style="font-size:14px">Estimated time back each week <span class="est">Estimate</span></div>
+        <div class="hours" id="hoursRange"></div>
+        <p class="muted" style="margin:6px 0 0;font-size:14.5px" id="scoreBlurb"></p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Where your week goes</h2>
+      <p class="muted" style="margin:0">Hours you told us you spend on each area, per week (midpoint of the range you picked).</p>
+      <div class="bars" id="bars"></div>
+    </div>
+
+    <div class="section">
+      <h2>Your top 3 automations</h2>
+      <p class="muted" style="margin:0">A Grok Bot setup can take these on. It drafts, you approve, so nothing goes out without your OK.</p>
+      <div class="autos" id="autos"></div>
+    </div>
+
+    <details>
+      <summary>How we worked this out</summary>
+      <p>We take the middle of the hours range you picked for each area and assume an automation could take back part of that time. The percentages below are our planning assumptions, not measured results or a guarantee. Your real number depends on your tools, your customers and how you like to work.</p>
+      <table id="mathTable"><thead><tr><th>Area</th><th>Your hours (mid)</th><th>Assumed share saved</th><th>Estimate</th></tr></thead><tbody></tbody></table>
+      <p>The time-back score (0–100) is mostly about how much time is up for grabs, plus a little for how ready you are to try new tools. It isn't a grade.</p>
+    </details>
+
+    <div class="cta" id="cta">
+      <h2>Want this set up for you?</h2>
+      <p id="ctaText">WorldWideVibes builds and sets up Grok Bot automations for small businesses. Tell us what you want off your plate and we'll scope a setup for your business.</p>
+      <div class="row">
+        <button class="btn" id="contactBtn" aria-expanded="false" aria-controls="contactForm">Get it set up by WorldWideVibes →</button>
+        <button class="ghost" id="copyBtn">Copy my results</button>
+      </div>
+      <div class="note" id="note" role="status"></div>
+
+      <form id="contactForm" class="cform" hidden novalidate>
+        <h3>Tell us about your business</h3>
+        <p class="muted small">We'll reply by email to scope a setup. Your checkup summary is filled in below, so edit it however you like.</p>
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100"></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="150"></div>
+        <div class="field"><label for="f-biz">Business type</label>
+          <select id="f-biz" name="business_type" required>
+            <option value="Shop or retail">Shop or retail</option>
+            <option value="Local service">Local service</option>
+            <option value="Food & hospitality">Food &amp; hospitality</option>
+            <option value="Professional services">Professional services</option>
+            <option value="Online or creative">Online or creative</option>
+            <option value="Something else">Something else</option>
+          </select></div>
+        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="8" required maxlength="3000"></textarea></div>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="consent"><input id="f-consent" type="checkbox" required> <span>I agree that WorldWideVibes can use these details to reply to this request. No mailing list, and nothing is shared or sold.</span></label>
+        <button class="btn full" type="submit" id="sendBtn">Send to WorldWideVibes</button>
+        <div class="fnote" id="fnote" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <div style="text-align:center;margin-top:18px">
+      <button class="ghost" id="retakeBtn">↺ Retake the checkup</button>
+    </div>
+  </section>
+  </main>
+
+  <p class="privacy">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+    <span>Your checkup answers stay in this browser tab. Nothing is saved or tracked, and nothing is sent unless you choose to send the contact form. Closing the tab clears everything.</span>
+  </p>
+
+  <footer>
+    <span class="by"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#grokbot"/></svg> Built by WorldWideVibes with Grok Bot</span>
+    <span>© <span id="yr">2026</span> WorldWideVibes</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ===== CONFIG: Paul fills these in before going live ===== */
+var CONFIG = {
+  /* ONE value to go live. Either:
+     - a Web3Forms access key (looks like "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"), sent to https://api.web3forms.com/submit
+     - or a Formspree endpoint URL ("https://formspree.io/f/abcdwxyz"). If you use Formspree, also change
+       connect-src in the Content-Security-Policy meta tag at the top from https://api.web3forms.com to https://formspree.io
+     Empty = preview mode: the form shows a note and sends nothing. */
+  FORM_ENDPOINT: "e1fd8472-7003-4d1a-b815-95bb17782dd7"
+};
+
+/* Planning assumptions: share of time in each area an automation could take back. Shown to visitors. */
+var AREAS = {
+  email:    {name:"Email & admin",       save:[0.25,0.50]},
+  social:   {name:"Social posting",      save:[0.30,0.60]},
+  faq:      {name:"Repeat questions",    save:[0.30,0.60]},
+  bookings: {name:"Bookings",            save:[0.30,0.60]},
+  invoices: {name:"Invoices & follow-ups",save:[0.40,0.70]},
+  leads:    {name:"Lead tracking",       save:[0.20,0.50]}
+};
+
+var QUESTIONS = [
+  {id:"biz", area:"About you", title:"What kind of business do you run?", help:"This helps us pick examples that fit you.",
+   opts:[
+    {v:"retail",  t:"Shop or retail", s:"Store, boutique, market stall"},
+    {v:"service", t:"Local service", s:"Salon, trades, cleaning, fitness, clinic"},
+    {v:"food",    t:"Food & hospitality", s:"Café, catering, food truck, B&B"},
+    {v:"pro",     t:"Professional services", s:"Consulting, bookkeeping, coaching"},
+    {v:"online",  t:"Online or creative", s:"E-commerce, design, photography, content"},
+    {v:"other",   t:"Something else"}]},
+  {id:"email", area:"Email & admin", title:"How many hours a week go to email and admin?", help:"Reading, sorting, replying, paperwork.",
+   opts:[{v:[0.5,2],t:"0–2 hours"},{v:[3,5],t:"3–5 hours"},{v:[6,10],t:"6–10 hours"},{v:[10,15],t:"More than 10 hours"}]},
+  {id:"social", area:"Social posting", title:"How much time a week goes to social media posts?", help:"Writing, finding photos, scheduling.",
+   opts:[{v:[0,0],t:"I don't post right now",s:"…but I probably should"},{v:[0.5,1],t:"Under 1 hour"},{v:[1,3],t:"1–3 hours"},{v:[3,6],t:"More than 3 hours"}]},
+  {id:"faq", area:"Repeat questions", title:"How long do you spend answering the same customer questions?", help:"Hours, prices, “do you have…”, “where's my order?”, per week.",
+   opts:[{v:[0,0.5],t:"Almost none"},{v:[0.5,1],t:"Under 1 hour"},{v:[1,3],t:"1–3 hours"},{v:[3,6],t:"More than 3 hours"}]},
+  {id:"bookings", area:"Bookings", title:"How do bookings and scheduling work today?", help:"Appointments, reservations, calls, pickups.",
+   opts:[{v:[0,0],t:"We don't take bookings"},{v:[0.5,1],t:"An online booking tool handles most of it"},{v:[1,3],t:"Some by phone, text or email"},{v:[3,6],t:"Mostly by phone, text or email"}]},
+  {id:"invoices", area:"Invoices & follow-ups", title:"How much time a week goes to invoices and chasing payments?", help:"Sending invoices, reminders, “just checking in” emails.",
+   opts:[{v:[0,0.5],t:"Hardly any",s:"Paid upfront or it's automatic"},{v:[0.5,1],t:"Under 1 hour"},{v:[1,3],t:"1–3 hours"},{v:[3,5],t:"More than 3 hours"}]},
+  {id:"leads", area:"Lead tracking", title:"How do you keep track of new leads and enquiries?", help:"People who asked about your work but haven't bought yet.",
+   opts:[{v:[0.5,1],t:"A CRM or sales tool"},{v:[1,2],t:"A spreadsheet"},{v:[1,3],t:"My inbox, notes or memory"},{v:[1,3],t:"We don't really track them"}]},
+  {id:"tech", area:"About you", title:"How comfortable are you with new tech?", help:"No wrong answer. We do the setup either way.",
+   opts:[{v:0,t:"Keep it simple, please"},{v:1,t:"I can follow clear steps"},{v:2,t:"Pretty comfortable"},{v:3,t:"I love trying new tools"}]}
+];
+
+/* Business-type flavour for the sample before/afters (all made-up examples). */
+var FLAVOUR = {
+  retail:  {name:"Maple & Co. (sample shop)", q:"Do you have this in a medium?", a:"Yes! Mediums are in stock in navy and grey. We can hold one at the counter for 24 hours.", svc:"pickup", post:"New arrivals Friday: 3 fall picks under $40", lead:"Wholesale enquiry from a local café"},
+  service: {name:"Northside Studio (sample)", q:"Do you have anything open Saturday?", a:"We have Saturday openings at 10:00 and 1:30. Reply with the time that works and we'll book you in.", svc:"appointment", post:"Before & after: this week's favourite transformation", lead:"Quote request for a 3-room job"},
+  food:    {name:"Corner Table Café (sample)", q:"Do you have gluten-free options?", a:"Yes: our soup of the day and two salads are gluten-free, and we can swap in GF bread for any sandwich.", svc:"reservation", post:"This weekend's special + Sunday brunch hours", lead:"Catering enquiry for 40 people"},
+  pro:     {name:"Clearview Advisory (sample)", q:"What does a first consultation cost?", a:"The first 30-minute call is free. After that, our rates are on the services page, and we'll send a written quote before any work starts.", svc:"consultation", post:"3 year-end tips for small business owners", lead:"Referral asking about monthly packages"},
+  online:  {name:"Brightline Prints (sample)", q:"When will my order ship?", a:"Orders ship in 2–3 business days. You'll get a tracking link by email as soon as yours leaves the studio.", svc:"call", post:"Behind the scenes: packing this week's orders", lead:"Custom order request for a wedding"},
+  other:   {name:"Your Business (sample)", q:"What are your hours this week?", a:"We're open Mon–Fri 9–5 and Sat 10–2 this week. Closed Sunday.", svc:"appointment", post:"This week at the shop + a quick tip", lead:"New enquiry from your website"}
+};
+
+function automations(f){ return {
+  email:{icon:"📥", title:"Inbox triage digest",
+    does:"Sorts your inbox each morning and sends one short digest: what's urgent, what can wait, and draft replies for the easy ones.",
+    before:"62 unread emails. Supplier invoice, two customer questions and a newsletter all mixed together. 40 minutes just to find what matters.",
+    after:"☀️ Morning digest\n• 2 need you today: supplier invoice due Fri, customer complaint\n• 5 replies drafted and ready to approve\n• 31 newsletters and receipts filed"},
+  social:{icon:"📅", title:"Weekly social post queue",
+    does:"Drafts a week of posts in your voice from your notes and photos, ready for you to approve and schedule.",
+    before:"Staring at a blank caption at 9 pm, then posting nothing for two weeks.",
+    after:"📅 Next week, 3 drafts ready\nMon: “"+f.post+"”\nWed: customer tip of the week\nFri: weekend hours + photo\n→ Approve all, or edit any one"},
+  faq:{icon:"💬", title:"FAQ reply drafter",
+    does:"Spots repeat questions in email or DMs and drafts an answer from your own info, so you just check and send.",
+    before:"Customer: “"+f.q+"”\nYou type the same answer for the 6th time this week.",
+    after:"Draft reply, ready to send:\n“"+f.a+"”\n→ Send · Edit · Skip"},
+  bookings:{icon:"🗓️", title:"Booking reminder routine",
+    does:"Sends friendly "+f.svc+" reminders and confirmations, and flags gaps or no-shows for you.",
+    before:"Calling or texting each "+f.svc+" the night before, and still getting no-shows.",
+    after:"Reminder sent automatically the day before:\n“Hi Alex, see you tomorrow at 10:00. Reply C to confirm or R to reschedule.”\n✓ 6 confirmed · 1 asked to move"},
+  invoices:{icon:"🧾", title:"Invoice follow-up drafter",
+    does:"Watches for unpaid invoices and drafts polite follow-ups at the right time, so you're not doing the awkward chasing.",
+    before:"Three invoices quietly overdue. You keep meaning to send a reminder.",
+    after:"Follow-up drafted for invoice #1042 (14 days overdue):\n“Hi Jordan, just a friendly reminder that invoice #1042 is now due. The payment link is below. Thanks!”\n→ Approve & send"},
+  leads:{icon:"🎯", title:"Lead tracker & nudges",
+    does:"Logs every new enquiry in one simple list and reminds you, with a draft message, when someone's due a follow-up.",
+    before:"“"+f.lead+"” sits in your inbox. You remember it two weeks later.",
+    after:"🎯 Follow-up due today\n"+f.lead+": asked for a quote 3 days ago\nDraft: “Hi Sam, thanks again for reaching out. Here's the quote you asked for…”"}
+};}
+
+var answers = {}; var idx = 0;
+var $ = function(id){return document.getElementById(id);};
+
+function show(id){
+  ["intro","quiz","results"].forEach(function(s){ $(s).classList.toggle("active", s===id); });
+  window.scrollTo(0,0);
+}
+
+function renderQ(){
+  var q = QUESTIONS[idx];
+  $("qcount").textContent = "Question "+(idx+1)+" of "+QUESTIONS.length;
+  $("qarea").textContent = q.area;
+  $("bar").style.width = ((idx)/QUESTIONS.length*100)+"%";
+  $("qtitle").textContent = q.title;
+  $("qhelp").textContent = q.help || "";
+  var box = $("opts"); box.innerHTML = "";
+  q.opts.forEach(function(o,i){
+    var b = document.createElement("button");
+    b.type="button"; b.className="opt"; b.setAttribute("role","radio");
+    var sel = answers[q.id] && answers[q.id].i===i;
+    b.setAttribute("aria-checked", sel ? "true":"false");
+    b.tabIndex = (sel || (!answers[q.id] && i===0)) ? 0 : -1;
+    var dot=document.createElement("span"); dot.className="dot";
+    var txt=document.createElement("span"); txt.textContent=o.t;
+    if(o.s){var sm=document.createElement("small"); sm.textContent=o.s; txt.appendChild(sm);}
+    b.appendChild(dot); b.appendChild(txt);
+    b.addEventListener("click",function(){ choose(i); });
+    b.addEventListener("keydown",function(e){
+      var k=e.key, n=q.opts.length;
+      if(k==="ArrowDown"||k==="ArrowRight"){e.preventDefault(); box.children[(i+1)%n].focus();}
+      if(k==="ArrowUp"||k==="ArrowLeft"){e.preventDefault(); box.children[(i-1+n)%n].focus();}
+    });
+    box.appendChild(b);
+  });
+  $("backBtn").disabled = false;
+  var has = !!answers[q.id];
+  $("nextBtn").disabled = !has; $("nextBtn").style.opacity = has? "1":".5";
+  $("nextBtn").textContent = idx===QUESTIONS.length-1 ? "See my results →" : "Next →";
+}
+
+var advTimer=null;
+function choose(i){
+  var q = QUESTIONS[idx];
+  answers[q.id] = {i:i, v:q.opts[i].v};
+  renderQ();
+  var focusBtn = $("opts").children[i]; if(focusBtn) focusBtn.focus();
+  clearTimeout(advTimer);
+  advTimer = setTimeout(next, 380);
+}
+function next(){
+  clearTimeout(advTimer);
+  if(!answers[QUESTIONS[idx].id]) return;
+  if(idx < QUESTIONS.length-1){ idx++; renderQ(); var f=$("opts").querySelector('[tabindex="0"]'); if(f) f.focus({preventScroll:true}); }
+  else { results(); }
+}
+function back(){
+  clearTimeout(advTimer);
+  if(idx===0){ show("intro"); return; }
+  idx--; renderQ();
+}
+
+function fmt(n){ return (Math.round(n*2)/2).toString(); }
+function compute(){
+  var rows=[], lo=0, hi=0;
+  Object.keys(AREAS).forEach(function(k){
+    var h = answers[k].v, a=AREAS[k];
+    var mid=(h[0]+h[1])/2;
+    var rl = mid*a.save[0], rh = mid*a.save[1];
+    lo+=rl; hi+=rh;
+    var savedMid=mid*(a.save[0]+a.save[1])/2;
+    var prio = savedMid;
+    if(k==="social" && h[1]===0) prio = 0.35;     // not posting yet: a queue can still help them start
+    if(k==="bookings" && h[1]===0) prio = -1;     // no bookings: never recommend reminders
+    rows.push({k:k, name:a.name, h:h, mid:mid, rl:rl, rh:rh, prio:prio, save:a.save});
+  });
+  var tech = answers.tech.v;
+  var mid = (lo+hi)/2;
+  var score = Math.round(Math.min(mid/8,1)*80 + tech/3*20);
+  score = Math.max(5, Math.min(100, score));
+  var top = rows.slice().sort(function(a,b){return b.prio-a.prio;}).slice(0,3);
+  return {rows:rows, lo:lo, hi:hi, score:score, tech:tech, top:top};
+}
+
+function hoursText(lo,hi){
+  var l = Math.floor(lo*2)/2, h = Math.ceil(hi);
+  if(h<1) return "Under 1 hour a week";
+  if(l<0.5) return "Up to "+h+" hours a week";
+  return fmt(l)+"–"+h+" hours a week";
+}
+
+var last=null;
+function results(){
+  var r = compute(); last=r;
+  var f = FLAVOUR[answers.biz.v] || FLAVOUR.other;
+  var A = automations(f);
+  $("bar").style.width="100%";
+  show("results");
+
+  var tier = r.score>=65 ? "Big opportunity" : r.score>=35 ? "Solid opportunity" : "A few easy wins";
+  $("tier").textContent = tier;
+  $("hoursRange").textContent = hoursText(r.lo, r.hi);
+  var setup = ["We'd keep it to one or two simple routines that run themselves, with drafts sent straight to you to approve.",
+               "We'd set it up and hand you a one-page guide. Approving a draft takes a tap.",
+               "We'd set it up together, and you can tweak the routines yourself as you go.",
+               "You'll get the full toolkit, and we can stack more automations once these are running."][r.tech];
+  $("scoreBlurb").textContent = "Based on your answers and our planning assumptions. Real results vary. "+setup;
+
+  // score ring animate
+  var C=402.1, arc=$("ringArc"), num=$("scoreNum");
+  requestAnimationFrame(function(){ arc.style.strokeDashoffset = (C*(1-r.score/100)).toFixed(1); });
+  var t0=null; (function tick(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/900,1); num.textContent=Math.round(r.score*p); if(p<1)requestAnimationFrame(tick); })(performance.now());
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) num.textContent=r.score;
+
+  // bars
+  var maxMid = Math.max.apply(null, r.rows.map(function(x){return x.mid;}).concat([1]));
+  var bars=$("bars"); bars.innerHTML="";
+  r.rows.forEach(function(x){
+    var d=document.createElement("div"); d.className="bar";
+    d.innerHTML='<span></span><div class="track"><div class="fill"></div></div><span class="val"></span>';
+    d.children[0].textContent=x.name;
+    d.children[2].textContent= x.mid===0 ? "none" : "~"+fmt(x.mid)+" h/wk";
+    bars.appendChild(d);
+    requestAnimationFrame(function(){ setTimeout(function(){ d.querySelector(".fill").style.width=(x.mid/maxMid*100)+"%"; },60); });
+  });
+
+  // automations
+  var box=$("autos"); box.innerHTML="";
+  r.top.forEach(function(x,i){
+    var a=A[x.k];
+    var el=document.createElement("article"); el.className="auto";
+    el.innerHTML='<div class="head"><div class="ic" aria-hidden="true"></div><div><div class="rank"></div><h3></h3><p class="does"></p></div></div>'+
+      '<div class="ba"><div class="before"><span class="lbl">Before</span><pre></pre></div><div class="after"><span class="lbl">After (sample)</span><pre></pre></div></div><div class="save"></div>';
+    el.querySelector(".ic").textContent=a.icon;
+    el.querySelector(".rank").textContent="#"+(i+1)+" for you · "+x.name;
+    el.querySelector("h3").textContent=a.title;
+    el.querySelector(".does").textContent=a.does;
+    el.querySelector(".before pre").textContent=a.before;
+    el.querySelector(".after pre").textContent=a.after;
+    el.querySelector(".save").textContent = x.rh<0.25
+      ? "Estimated time back: small for now. This one is more about doing it consistently than saving hours."
+      : "Estimated time back: "+fmt(Math.max(x.rl,0))+"–"+fmt(Math.max(x.rh,0.5))+" h/week (estimate, not a guarantee). Sample shown for “"+f.name+"”.";
+    box.appendChild(el);
+  });
+
+  // math table
+  var tb=$("mathTable").querySelector("tbody"); tb.innerHTML="";
+  r.rows.forEach(function(x){
+    var tr=document.createElement("tr");
+    [x.name, "~"+fmt(x.mid)+" h", Math.round(x.save[0]*100)+"–"+Math.round(x.save[1]*100)+"%", fmt(x.rl)+"–"+fmt(x.rh)+" h"].forEach(function(c){
+      var td=document.createElement("td"); td.textContent=c; tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+  $("note").textContent=""; form.hidden=true; $("contactBtn").setAttribute("aria-expanded","false");
+}
+
+function summaryText(){
+  if(!last) return "";
+  var A=automations(FLAVOUR[answers.biz.v]||FLAVOUR.other);
+  var lines=["My AI Checkup results (WorldWideVibes)",
+    "Time-back score: "+last.score+"/100",
+    "Estimated time back: "+hoursText(last.lo,last.hi)+" (estimate)",
+    "Top automations:"];
+  last.top.forEach(function(x,i){ lines.push((i+1)+". "+A[x.k].title+": "+A[x.k].does); });
+  return lines.join("\n");
+}
+
+// contact form: sends only when CONFIG.FORM_ENDPOINT is set
+var BIZ_LABEL={retail:"Shop or retail",service:"Local service",food:"Food & hospitality",pro:"Professional services",online:"Online or creative",other:"Something else"};
+var form=$("contactForm"), fnote=$("fnote");
+function setFnote(t,cls){ fnote.textContent=t; fnote.className="fnote"+(cls?" "+cls:""); }
+function prefillForm(){
+  if(answers.biz) $("f-biz").value = BIZ_LABEL[answers.biz.v] || "Something else";
+  $("f-msg").value = "Hi WorldWideVibes, I'd like help setting up these automations.\n\n" + summaryText() + "\n\nAnything else you'd like us to know:\n";
+  setFnote("");
+}
+$("contactBtn").addEventListener("click",function(){
+  var open = form.hidden;
+  if(open){ prefillForm(); form.hidden=false; }
+  this.setAttribute("aria-expanded","true");
+  form.scrollIntoView({behavior:"smooth",block:"start"});
+  setTimeout(function(){ $("f-name").focus({preventScroll:true}); },350);
+  $("note").textContent="";
+});
+function endpointInfo(){
+  var v=(CONFIG.FORM_ENDPOINT||"").trim();
+  if(!v) return null;
+  if(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v)) return {url:"https://api.web3forms.com/submit", key:v};
+  if(/^https:\/\//i.test(v)) return {url:v, key:null};
+  return null;
+}
+form.addEventListener("input",function(e){
+  var t=e.target; if(t.getAttribute("aria-invalid")==="true") t.setAttribute("aria-invalid","false");
+  if(t.id==="f-consent") t.closest(".consent").classList.remove("bad");
+  if(fnote.classList.contains("bad")) setFnote("");
+});
+form.addEventListener("change",function(e){ if(e.target.id==="f-consent"){ e.target.closest(".consent").classList.remove("bad"); if(fnote.classList.contains("bad")) setFnote(""); } });
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("f-name"), email=$("f-email"), msg=$("f-msg"), consent=$("f-consent"), bad=null;
+  [name,email,msg].forEach(function(el){ var ok=el.value.trim()!=="" && (el.type!=="email" || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())); el.setAttribute("aria-invalid", ok?"false":"true"); if(!ok && !bad) bad=el; });
+  consent.closest(".consent").classList.toggle("bad", !consent.checked);
+  if(bad){ setFnote("Please fill in your name, a valid email and a message.","bad"); bad.focus(); return; }
+  if(!consent.checked){ setFnote("Please tick the consent box so we can reply.","bad"); consent.focus(); return; }
+  if(form.botcheck.checked) return; // honeypot: silently ignore bots
+  var ep=endpointInfo();
+  if(!ep){ setFnote("Preview mode: this form isn't connected yet, so nothing was sent. WorldWideVibes will connect it before launch.","warn"); return; }
+  var payload={name:name.value.trim(), email:email.value.trim(), business_type:$("f-biz").value, message:msg.value.trim(),
+    subject:"AI Checkup: setup request from "+name.value.trim(), from_name:"AI Checkup (WorldWideVibes)",
+    checkup_score: last ? String(last.score) : "", checkup_hours: last ? hoursText(last.lo,last.hi) : ""};
+  if(ep.key){ payload.access_key=ep.key; payload.botcheck=""; }
+  var btn=$("sendBtn"); btn.disabled=true; btn.textContent="Sending…"; setFnote("");
+  fetch(ep.url,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload),credentials:"omit",referrerPolicy:"no-referrer"})
+    .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ return {ok:r.ok && j.success!==false, j:j}; }); })
+    .then(function(res){
+      if(res.ok){ form.reset(); prefillForm(); setFnote("Thanks! Your message is on its way to WorldWideVibes. We'll reply by email.","ok"); }
+      else { setFnote("Sorry, that didn't send. Please try again in a minute.","bad"); }
+    })
+    .catch(function(){ setFnote("Sorry, that didn't send (network problem). Please try again.","bad"); })
+    .then(function(){ btn.disabled=false; btn.textContent="Send to WorldWideVibes"; });
+});
+
+$("copyBtn").addEventListener("click",function(){
+  var t=summaryText();
+  var done=function(){ $("note").textContent="Copied. Paste it into your message to WorldWideVibes."; };
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(done,function(){ fallback(t); done(); }); }
+  else { fallback(t); done(); }
+});
+function fallback(t){ var ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(e){} document.body.removeChild(ta); }
+
+$("startBtn").addEventListener("click",function(){ idx=0; show("quiz"); renderQ(); var f=$("opts").children[0]; if(f) f.focus({preventScroll:true}); });
+$("nextBtn").addEventListener("click",next);
+$("backBtn").addEventListener("click",back);
+$("retakeBtn").addEventListener("click",function(){ answers={}; idx=0; form.reset(); form.hidden=true; $("contactBtn").setAttribute("aria-expanded","false"); show("intro"); });
+$("homeLink").addEventListener("click",function(e){ e.preventDefault(); answers={}; idx=0; show("intro"); });
+$("yr").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
